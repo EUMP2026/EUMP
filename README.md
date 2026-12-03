@@ -17,8 +17,41 @@ Developing sustainable, livable cities in the context of climate change and comp
 The commands below use `data=eump_full/server_v2`, which resolves the
 processed scene store to `data/processed_v2/`. See
 [`docs/data/data_description.md`](docs/data/data_description.md) for the full
-store layout and source descriptions. Data download instructions will be
-provided upon publication.
+store layout and source descriptions.
+
+All 19 redistributable processed Zarr scene layers for the 1,076 global cities
+(2003–2020), together with the fixed split manifest (`legacy_compatible_seed42.json`)
+and train-split preprocessing statistics (`preprocessing_v1.json`), are hosted
+on Zenodo under CC BY 4.0:
+
+- **Dataset archive (Zenodo reviewer preview; reserved DOI `10.5281/zenodo.24741267`)**:
+  [https://zenodo.org/records/24741267?preview=1&token=eyJhbGciOiJIUzUxMiJ9.eyJpZCI6ImI1ZWI2NzUxLTU4ZWYtNDhjZS1iNTE0LTdkMGNmMWJiY2IyOSIsImRhdGEiOnt9LCJyYW5kb20iOiJlNTU4ZmM2YTEzYzY2MWNhMjUwMDkxMDgyZmE5NWZiYiJ9.kHC_WOcca1HpbMqGFvV44XaO6u2wBvR0exniuoOuB7K3eKtPFIOicNxWJ7ciotHJNpmXpGYoimfrLD6vfMTGZw](https://zenodo.org/records/24741267?preview=1&token=eyJhbGciOiJIUzUxMiJ9.eyJpZCI6ImI1ZWI2NzUxLTU4ZWYtNDhjZS1iNTE0LTdkMGNmMWJiY2IyOSIsImRhdGEiOnt9LCJyYW5kb20iOiJlNTU4ZmM2YTEzYzY2MWNhMjUwMDkxMDgyZmE5NWZiYiJ9.kHC_WOcca1HpbMqGFvV44XaO6u2wBvR0exniuoOuB7K3eKtPFIOicNxWJ7ciotHJNpmXpGYoimfrLD6vfMTGZw)
+
+After downloading `processed_v2_manifest.tar.gz` and `processed_v2_scenes_part{1..4}.tar`
+(~13.1 GiB total), extract them from the repository root so that the store
+lands at `data/processed_v2/`:
+
+```bash
+mkdir -p data
+for archive in processed_v2_scenes_part*.tar; do
+  tar -xf "$archive" -C .
+done
+tar -xzf processed_v2_manifest.tar.gz -C .
+```
+
+Three upstream sources subject to third-party licensing or redistribution
+restrictions—`DEM` (MERIT DEM), `road_density` (OpenStreetMap via ohsome API),
+and `Traffic` (TomTom Traffic Index)—are excluded from the Zenodo archive.
+Obtain them from their original providers following Section 4 of the Zenodo
+`README.md`, place them under `data/raw_data/{DEM,road_density}/` and
+`data/csv_data/traffic.csv` (see `traffic_template.csv` in the Zenodo record),
+and merge them into `data/processed_v2/` before training:
+
+```bash
+python script/data/add_eump_store_sources.py \
+  --eump-root data/processed_v2 \
+  --sources DEM,road_density,Traffic --apply
+```
 
 ## Training, Evaluation, and Planning
 

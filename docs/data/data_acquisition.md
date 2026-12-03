@@ -7,8 +7,8 @@ persisted sources because the underlying datasets are distributed under
 non-commercial licenses or terms that do not permit redistribution:
 
 - `DEM` (static raster)
-- `road_density` (yearly raster, 2008–2022)
-- `Traffic` (yearly scalar, 2017–2021)
+- `road_density` (yearly raster, 2008–2020)
+- `Traffic` (yearly scalar, 2017–2020)
 
 The exclusion is limited to the persisted arrays. `manifest/schema.json` and
 `manifest/stats/preprocessing_v1.json` retain the definitions and train-split
@@ -47,7 +47,7 @@ applicable licenses.
 | Source | Dataset and access | License | Citation |
 | --- | --- | --- | --- |
 | `DEM` | MERIT DEM (Multi-Error-Removed Improved-Terrain DEM), 3 arc-second, via the Google Earth Engine catalog `MERIT/DEM/v1_0_3` (https://developers.google.com/earth-engine/datasets/catalog/MERIT_DEM_v1_0_3); original site https://hydro.iis.u-tokyo.ac.jp/~yamadai/MERIT_DEM/ | Dual: CC BY-NC 4.0 (non-commercial research) or ODbL 1.0; the complete original package must not be mirrored as-is | Yamazaki, D. et al. (2017). A high-accuracy map of global terrain elevations. *Geophysical Research Letters*, 44(11), 5844–5853. https://doi.org/10.1002/2017GL072874 |
-| `road_density` | Historical OpenStreetMap road network extracted through the HeiGIT ohsome API v1 (https://api.ohsome.org/v1) and rasterized to the 250 m grid, 2008–2022 | ODbL 1.0; © OpenStreetMap contributors (attribution and ODbL notice required) | Raifer, M. et al. (2019). OSHDB: a framework for spatio-temporal analysis of OpenStreetMap history data. *Open Geospatial Data, Software and Standards*, 4, 3. https://doi.org/10.1186/s40965-019-0061-3 |
+| `road_density` | Historical OpenStreetMap road network extracted through the HeiGIT ohsome API v1 (https://api.ohsome.org/v1) and rasterized to the 250 m grid, 2008–2020 | ODbL 1.0; © OpenStreetMap contributors (attribution and ODbL notice required) | Raifer, M. et al. (2019). OSHDB: a framework for spatio-temporal analysis of OpenStreetMap history data. *Open Geospatial Data, Software and Standards*, 4, 3. https://doi.org/10.1186/s40965-019-0061-3 |
 | `Traffic` | TomTom Traffic Index, annual city-level "Congestion Level (%)"; https://www.tomtom.com/traffic-index/about/ | Proprietary, © TomTom International B.V.; non-commercial use with clear attribution only; no commercial use, compilation, or redistribution without written permission | TomTom. (2025). *About the TomTom Traffic Index*. https://www.tomtom.com/traffic-index/about/ |
 
 Acquisition notes:
@@ -58,11 +58,12 @@ Acquisition notes:
   nearest-neighbour resampling.
 - `road_density`: query ohsome API v1 for road length per 250 m cell for each
   year and rasterize to per-year GeoTIFFs with nodata `-9999` using the layout
-  below. The study used 2008–2022; MAE-v3 pretraining consumes 2008–2020.
+  below. The released store spans 2003–2020, so supply the 2008–2020 series;
+  the merge tool ignores years outside the store.
 - `Traffic`: annual city-level congestion levels from the TomTom Traffic
   Index, expressed as decimal fractions (27% is stored as `0.27`). Start from
   the `traffic_template.csv` shipped in the public data archive
-  (`csv_data/traffic_template.csv`, columns `ID,Traffic_2017,…,Traffic_2021`).
+  (columns `ID,Traffic_2017,…,Traffic_2020`).
   Cities or years without TomTom coverage stay empty; the merge tool skips
   missing values.
 
