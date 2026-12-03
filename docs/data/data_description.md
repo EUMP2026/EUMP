@@ -125,8 +125,8 @@ Naming note:
   `csv_data/clim_values.csv`
 - `PM25` is the raster schema source; `PM25_mean` is the scalar downstream
   PM2.5 target.
-- `mae_v3` keeps `PM25` in the processed store but removes it from effective
-  MAE pretrain aux supervision; the paper evaluates PM2.5 as a downstream task.
+- `mae_v3` disables `PM25` from effective MAE pretrain aux supervision; the
+  paper evaluates PM2.5 as a downstream task using `PM25_mean`.
 
 ## Spatial Resolution And Grid Alignment
 
