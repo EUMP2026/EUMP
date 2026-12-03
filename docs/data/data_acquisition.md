@@ -18,7 +18,7 @@ normalization exactly once the three sources are merged back.
 All other sources are included in the released store:
 
 - static raster: `BH`, `BF`, `water`, `LCZ`, `city_mask`
-- yearly raster: `NDVI`, `NL`, `POP`, `LC`, `GAIA`, `PM25`, `Electricity`,
+- yearly raster: `NDVI`, `NL`, `POP`, `LC`, `GAIA`, `Electricity`,
   `GDP`, `LST`, `precip`
 - yearly scalar: `Ta`, `precip_bg`, `wind`, `PM25_mean`
 
@@ -26,6 +26,12 @@ The published archive also omits `manifest/cache/`. That directory holds
 regenerable derived caches (scalar-MLP feature/target arrays and pooled Swin
 embeddings) that the training and analysis entry points rebuild automatically
 on first use.
+
+The published store also omits the `PM25` raster. MAE-v3 disables it as an
+auxiliary target (both `aux_source_weights.PM25` and
+`aux_raster_target_weights.PM25` are 0), and the downstream PM2.5 task uses the
+`PM25_mean` scalar instead. Its definitions and statistics remain in
+`manifest/schema.json` and `manifest/stats/preprocessing_v1.json`.
 
 The published store contains scene-years 2003–2020, the modeling range used by
 the released pipelines. Source canonical ranges outside this window are
