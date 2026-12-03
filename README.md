@@ -19,16 +19,19 @@ processed scene store to `data/processed_v2/`. See
 [`docs/data/data_description.md`](docs/data/data_description.md) for the full
 store layout and source descriptions.
 
-All 19 redistributable processed Zarr scene layers for the 1,076 global cities
+All 18 redistributable processed Zarr scene layers for the 1,076 global cities
 (2003–2020), together with the fixed split manifest (`legacy_compatible_seed42.json`)
 and train-split preprocessing statistics (`preprocessing_v1.json`), are hosted
-on Zenodo under CC BY 4.0:
+on Zenodo under CC BY-NC 4.0:
 
 - **Dataset archive (Zenodo reviewer preview; reserved DOI `10.5281/zenodo.24741267`)**:
   [https://zenodo.org/records/24741267?preview=1&token=eyJhbGciOiJIUzUxMiJ9.eyJpZCI6ImI1ZWI2NzUxLTU4ZWYtNDhjZS1iNTE0LTdkMGNmMWJiY2IyOSIsImRhdGEiOnt9LCJyYW5kb20iOiJlNTU4ZmM2YTEzYzY2MWNhMjUwMDkxMDgyZmE5NWZiYiJ9.kHC_WOcca1HpbMqGFvV44XaO6u2wBvR0exniuoOuB7K3eKtPFIOicNxWJ7ciotHJNpmXpGYoimfrLD6vfMTGZw](https://zenodo.org/records/24741267?preview=1&token=eyJhbGciOiJIUzUxMiJ9.eyJpZCI6ImI1ZWI2NzUxLTU4ZWYtNDhjZS1iNTE0LTdkMGNmMWJiY2IyOSIsImRhdGEiOnt9LCJyYW5kb20iOiJlNTU4ZmM2YTEzYzY2MWNhMjUwMDkxMDgyZmE5NWZiYiJ9.kHC_WOcca1HpbMqGFvV44XaO6u2wBvR0exniuoOuB7K3eKtPFIOicNxWJ7ciotHJNpmXpGYoimfrLD6vfMTGZw)
 
+The `PM25` raster layer is omitted from the archive because MAE-v3 disables it
+as an auxiliary target; the `PM25_mean` scalar layer is included.
+
 After downloading `processed_v2_manifest.tar.gz` and `processed_v2_scenes_part{1..4}.tar`
-(~13.1 GiB total), extract them from the repository root so that the store
+(~12.5 GiB total), extract them from the repository root so that the store
 lands at `data/processed_v2/`:
 
 ```bash
