@@ -2,7 +2,7 @@
 
 Official code for the paper **"From Features to Futures: Embedding Cities for Predictive Modeling and Scenario Planning"**.
 
-## Overview
+## Abstract
 
 Developing sustainable, livable cities in the context of climate change and complex urban dynamics is increasingly dependent on accurate urban modeling and agile, data-informed planning. Inspired by large pre-trained AI models, we propose a shift toward embedding-based urban modeling and planning (EUMP) that learns low-dimensional representations from large-scale unlabeled geospatial data, and embeds heterogeneous urban processes within a unified latent space. Across 1,076 cities worldwide, the learned embeddings captured more urban predictive information and transferred more effectively than handcrafted predictors and general-purpose Earth embeddings. Relative to handcrafted predictors, EUMP improved R² by 0.06–0.45 in predicting land surface temperature (LST), precipitation, traffic congestion and PM2.5 concentration. More importantly, EUMP integrates urban representation learning with spatially explicit scenario planning.  For the 292 planning cities, scenarios combining a mean urban Normalized Difference Vegetation Index (NDVI) increase of 0.08 with population redistribution towards peri-urban areas are predicted to achieve a mean reduction of 0.89 K in LST and 13.4% in traffic congestion. A community-in-the-loop extension positions EUMP as an AI-assisted decision-support tool for fine-grained urban planning and management.
 
