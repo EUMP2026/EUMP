@@ -1,0 +1,293 @@
+city_id,city_name
+1057,Tokyo
+142,Chicago
+968,Shanghai
+216,New York
+71,Houston
+5,Los Angeles
+73,Dallas
+173,Detroit
+909,Jakarta
+746,Dhaka
+965,Seoul
+476,Moscow
+1051,Nagoya
+733,Kolkata
+784,Bangkok
+782,Beijing
+652,Delhi [New Delhi]
+927,Guangzhou
+972,Jieyang
+333,London
+339,Paris
+752,Comilla
+41,Mexico City
+240,Buenos Aires
+23,Phoenix
+197,Toronto
+1043,Osaka [Kyoto]
+261,São Paulo
+36,Seattle
+1068,Melbourne
+963,Hangzhou
+193,Washington D.C.
+475,Johannesburg
+112,Tampa
+125,Minneapolis [Saint Paul]
+67,Denver
+495,Cairo
+1038,Quezon City [Manila]
+1070,Sydney
+126,Miami
+232,Montreal
+768,Chengdu
+3,San Jose
+904,Ho Chi Minh City
+585,Tehran
+269,Rio de Janeiro
+7,Tijuana
+952,Suzhou
+966,Yogyakarta
+204,Philadelphia
+145,Indianapolis
+28,Portland
+127,Atlanta
+92,Kansas City
+825,Kuala Lumpur
+464,Istanbul
+233,Boston
+365,Dortmund
+178,Cleveland
+994,Quanzhou
+824,Hanoi
+348,Lagos
+649,Mumbai
+110,St. Louis
+309,Manchester
+413,Berlin
+421,Naples
+581,Riyadh
+166,Columbus
+129,Orlando
+22,Las Vegas
+313,Birmingham
+47,Vancouver
+395,Milan
+635,Lahore
+151,Milwaukee
+16,Sacramento
+455,Saint Petersburg
+347,Rotterdam [The Hague]
+1017,New Taipei [Taipei]
+919,Bandung
+301,Madrid
+62,San Antonio
+714,Colombo
+872,Wuhan
+710,Chennai
+198,Baltimore
+564,Baghdad
+367,Cologne
+687,Hyderabad
+881,Perth
+800,Tianjin
+119,Lima
+1003,Surabaya
+865,Singapore
+758,Chattogram
+392,Hamburg
+494,Durban
+213,Santiago
+331,Accra
+111,Bradenton
+599,Dubai
+138,Louisville
+153,Cincinnati
+443,Cape Town
+190,Virginia Beach
+345,Algiers
+622,Karachi
+88,Edmonton
+432,Katowice
+461,Kyiv
+316,Leeds
+1053,Takasaki [Maebashi]
+386,Onitsha
+524,Khartoum
+340,Barcelona
+427,Luanda
+996,Wenzhou
+777,Xi'an
+785,Shijiazhuang
+783,Medan
+681,Kochi
+925,Nanjing
+900,Qingdao
+845,Shenyang
+51,Monterrey
+80,Calgary
+809,Zhengzhou
+962,Semarang
+869,Dalian
+68,Austin
+942,Changzhou
+420,Stockholm
+49,Salt Lake City
+306,Liverpool
+482,Alexandria
+440,Warsaw
+441,Helsinki
+404,Copenhagen
+77,Oklahoma City
+656,Pune
+910,Hefei
+982,Ningbo
+609,Tashkent
+560,Dar es Salaam
+820,Harbin
+976,Cixi
+1028,Kitakyushu
+835,Jinan
+689,Bengaluru
+684,Kollam
+436,Budapest
+26,Guadalajara
+415,Rome
+529,Amman
+944,Tegal
+738,Sirajganj
+37,Ciudad Juárez
+184,Pittsburgh
+1062,Adelaide
+267,Belo Horizonte
+749,Brahmanbaria
+1027,Fukuoka
+349,Antwerp
+202,Buffalo
+848,Zibo
+87,New Orleans
+423,Vienna
+551,Jeddah
+1075,Auckland
+836,Changchun
+288,Lisbon
+876,Linyi
+1074,Brisbane
+1012,Busan
+780,Chongqing
+522,Tel Aviv
+983,Xiamen
+354,Amsterdam
+457,Athens
+582,Kuwait City
+766,Yangon
+50,Albuquerque
+254,Curitiba
+137,Bogota
+6,Concord
+611,Novosibirsk
+701,Varanasi
+1026,Sapporo
+934,Tasikmalaya
+230,Providence
+302,Glasgow
+94,Omaha
+539,Kazan
+182,Santo Domingo
+675,Guruvayur
+533,Kampala
+577,Chelyabinsk
+734,Bogura
+211,Allentown
+406,Tunis
+387,Amaigbo
+598,Omsk
+407,Munich
+132,Palm Bay
+505,Donetsk
+390,Stuttgart
+419,Tripoli
+217,Brick
+510,Harare
+295,Dublin
+98,Memphis
+673,Kozhikode
+84,Tulsa
+490,Ankara
+1021,Kaohsiung
+890,Yantai
+249,Goiânia
+25,Tucson
+879,Changsha
+238,Asuncion
+1039,Okayama
+388,Oslo
+478,Pretoria
+629,Rawalpindi [Islamabad]
+513,Nizhny Novgorod
+277,Recife
+778,Taiyuan
+806,Tangshan
+631,Faisalabad
+973,Pati
+291,Casablanca
+357,Ibadan
+384,Frankfurt am Main
+516,Maputo
+916,Nanchang
+139,Winnipeg
+483,Dnipro
+221,Bridgeport
+105,Havana
+1046,Tokushima
+796,Luoyang
+708,Kuchai Kot
+416,Prague
+573,Yekaterinburg
+462,Izmir
+657,Ürümqi
+290,Porto
+624,Peshawar
+44,Puebla
+456,Minsk
+874,Xuzhou
+1008,Jember
+85,San José
+623,Almaty
+310,Kumasi
+15,Fresno
+332,Valencia
+299,Abidjan
+677,Lucknow
+148,Waukegan
+133,Jacksonville
+575,Baku
+165,Grand Rapids
+1052,Sendai
+1020,Denpasar
+69,Guatemala City
+493,Faiyum
+235,Quebec
+225,Ottawa
+321,Sheffield
+594,Doha
+487,Kharkiv
+1009,Daegu
+588,Isfahan
+159,Dayton
+350,Brussels
+731,Tamluk
+318,Newcastle upon Tyne
+1033,Hiroshima
+374,Nice
+401,Kano
+106,Des Moines
+160,Charlotte
+1056,Hamamatsu
+776,Kunming
+272,Fortaleza
+741,Tangail
+557,Addis Ababa
+628,Krasnoyarsk
+39,Toluca
+252,Porto Alegre

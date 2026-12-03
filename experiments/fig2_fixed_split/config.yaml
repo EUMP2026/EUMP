@@ -1,0 +1,43 @@
+data_profile: eump_full/server_v2
+split_manifest: data/processed_v2/manifest/splits/legacy_compatible_seed42.json
+seed: 42
+
+models:
+  eump:
+    pipeline: mae_v3
+    overrides:
+      - model.scalar_hidden_dim=128
+      - model.dropout=0.5
+      - downstream.epochs=80
+      - downstream.weight_decay=0.01
+      - ++downstream.save_file=swin_embedding_scalar_head.pt
+      - ++downstream.scheduler.warmup_fraction=0.2
+      - ++downstream.scheduler.lr_start_factor=0.08
+      - ++downstream.scheduler.lr_end_factor=0.2
+    tasks:
+      traffic: [downstream.batch_size=128, downstream.lr=0.001]
+      pm25: [downstream.batch_size=64, downstream.lr=0.0001]
+
+  supervised_nn:
+    pipeline: mae_v3_one_stage
+    overrides:
+      - model.scalar_hidden_dim=128
+      - model.dropout=0.5
+      - downstream.batch_size=16
+      - downstream.accumulation_steps=8
+      - downstream.epochs=100
+      - downstream.lr=0.0001
+      - pipeline.num_workers=8
+
+  hand:
+    pipeline: scalar_mlp
+    overrides:
+      - model.mlp_hidden_dims=[128]
+      - model.dropout=0.5
+      - downstream.batch_size=64
+      - downstream.feature_standardization=feature_cache_train_split
+      - pipeline.pin_memory=false
+      - pipeline.loss.tensorboard=false
+    tasks:
+      traffic: [downstream.epochs=100, downstream.lr=0.0005]
+      pm25: [downstream.epochs=150, downstream.lr=0.0001]
