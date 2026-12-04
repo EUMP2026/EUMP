@@ -118,9 +118,12 @@ them when validating a role-based task config.
 
 Naming note:
 
-- `precip` means the raster precipitation source from `raw_data/precip_v1`.
-  The default `mae_v3` downstream task aggregates this raster to a
-  crop-level scalar target.
+- `precip` is the downstream annual precipitation target derived from
+  `raw_data/precip_v1` (PERSIANN-CCS). The published Zenodo scene store
+  persists `precip` directly as a yearly scalar (`modality: scalar`, the
+  `256×256` center-crop `city_mask`-weighted physical mean in mm), while the
+  data loader transparently supports both pre-aggregated scalar and legacy
+  raster `precip` stores using the same `preprocessing_v1.json` statistics.
 - `precip_bg` means the scalar background precipitation source from
   `csv_data/clim_values.csv`
 - `PM25` is the raster schema source; `PM25_mean` is the scalar downstream

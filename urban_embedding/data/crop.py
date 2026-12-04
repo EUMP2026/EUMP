@@ -313,6 +313,19 @@ def aggregate_crop_scalar_target(
     )
 
 
+def _select_precomputed_scalar_source(
+    crop_targets: SceneTargets,
+    spec: CropScalarTargetSpec,
+) -> ScalarBlock | None:
+    if spec.source_name is None or spec.value_transform != "identity" or spec.positive_only:
+        return None
+    if spec.source_kind == "aux_raster" and spec.source_name in crop_targets.aux_scalar:
+        return crop_targets.aux_scalar[spec.source_name]
+    if spec.source_kind == "prediction_raster" and spec.source_name in crop_targets.prediction_scalar:
+        return crop_targets.prediction_scalar[spec.source_name]
+    return None
+
+
 def materialize_crop_scalar_targets(
     crop_inputs: SceneInputs,
     crop_targets: SceneTargets,
@@ -325,6 +338,16 @@ def materialize_crop_scalar_targets(
         try:
             raster_source = _select_raster_source(crop_inputs, crop_targets, spec)
         except ValueError:
+            precomputed = _select_precomputed_scalar_source(crop_targets, spec)
+            if precomputed is not None:
+                output_names = spec.output_names
+                if output_names is None:
+                    if precomputed.data.shape[0] == 1:
+                        output_names = (target_name,)
+                    else:
+                        output_names = tuple(f"{target_name}_{idx}" for idx in range(precomputed.data.shape[0]))
+                derived_targets[target_name] = _rename_scalar_block(precomputed, output_names)
+                continue
             if spec.optional:
                 continue
             raise

@@ -21,8 +21,11 @@ Implementation references:
   raster arrays in `data/processed_v2` are aligned to the `BH8_250m` reference grid.
 - `Area` and `pop_sum` have derived-source definitions in the schema module.
   The role-based reader accepts only persisted source names in a task config.
-- `precip` is the yearly raster source from `raw_data/precip_v1`.
-  The default `mae_v3` downstream task predicts its crop-level scalar mean.
+- `precip` is the downstream annual precipitation target from `raw_data/precip_v1`.
+  In the published Zenodo store it is stored directly as the pre-aggregated
+  `256×256` center-crop `city_mask`-weighted physical mean (`modality: scalar`),
+  normalized with the released `preprocessing_v1.json` statistics; the loader
+  also remains compatible with full-raster `precip` stores.
 - `precip_bg` is the yearly scalar climate source from
   `csv_data/clim_values.csv` column family `PRECTOTCORR`.
 - `PM25` is the raster schema source name even though display text may appear
@@ -80,7 +83,7 @@ the paper recipe's year ranges and split counts are listed in the
 | `Electricity` | 1000 | 2003-2019 | 2003-2019 | raster | yearly | `raw_data/electricity` | approx. `-3.4E+38`; actual pixels may be around `-3.402823E+38` | `log10(1 + x)` + z-score | extreme float nodata is matched by threshold rather than exact equality | MAE | Target | pretrain raster aux `Electricity`; `Electricity_city_mean` |
 | `GDP` | 1000 | 2000, 2005, 2010, 2015, 2020, 2024 | 2000, 2005, 2010, 2015, 2020, 2024 | raster | yearly | `raw_data/GDP` | `NaN` | `log10(1 + x)` + z-score | treated as a normal yearly raster source | `hurdle_mae`; crop MAE | Target | pretrain raster aux `GDP`; `GDP_city_positive_share` (w=0); `GDP_city_positive_mean` |
 | `LST` | 1000 | 2003-2022 | 2003-2022 | raster | yearly | `raw_data/lst_v1` | `0` | restore `x = raw / 50`, then z-score | resampled to `BH8_250m`; raw storage scale is `50 * x` | MAE | Predict | downstream `lst` raster target `LST` |
-| `precip` | 4000 | 2003-2024 | 2003-2024 | raster | yearly | `raw_data/precip_v1` | / | `log10(1 + x)` + z-score | raster precipitation source, resampled to `BH8_250m`; default downstream aggregates the crop to a scalar mean | MAE | Predict | downstream `precip` crop-scalar target |
+| `precip` | 4000 / scalar | 2003-2024 | 2003-2024 | scalar (published) / raster (raw export) | yearly | `raw_data/precip_v1` | / | `log10(1 + x)` + z-score | published Zenodo store persists the `256×256` center-crop `city_mask`-weighted physical mean scalar (mm); loader supports both scalar and raster forms | MAE | Predict | downstream `precip` scalar target |
 | `Ta` | scalar | 2003-2022 | 2003-2022 | scalar | yearly | `csv_data/clim_values.csv` | / | z-score | raw source name `TLML` | MAE | Input/Target | pretrain scalar `input_reconstruction/Ta`; broadcast raster slice has w=0 |
 | `precip_bg` | scalar | 2003-2022 | 2003-2022 | scalar | yearly | `csv_data/clim_values.csv` | / | z-score | raw source name `PRECTOTCORR` | MAE | Input/Target | pretrain scalar `input_reconstruction/precip_bg`; broadcast raster slice has w=0 |
 | `wind` | scalar | 2003-2022 | 2003-2022 | scalar | yearly | `csv_data/clim_values.csv` | / | z-score | raw source name `SPEED` | MAE | Input/Target | pretrain scalar `input_reconstruction/wind`; broadcast raster slice has w=0 |

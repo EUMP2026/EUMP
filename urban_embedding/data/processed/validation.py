@@ -185,7 +185,10 @@ def validate_eump_store(
         ]
         target_source = None
         for candidate in ("LST", PRECIP_TARGET_SOURCE):
-            if candidate in first_year_row["present_sources"]:
+            if (
+                candidate in first_year_row["present_sources"]
+                and source_specs[candidate]["modality"] == "raster"
+            ):
                 target_source = candidate
                 break
         task_config = ProcessedTaskConfig(
