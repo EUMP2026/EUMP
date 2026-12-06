@@ -5,7 +5,7 @@ The same 2020 joint NDVI and population intervention is evaluated in 292 cities 
 | Outcome | Predictors in figure order |
 |---|---|
 | LST | EUMP MAE-v3, one-stage supervised Swin-L, one-stage ConvNeXt trained from scratch |
-| TCI | EUMP with fold-2 traffic head, Swin-UNet reconstruction encoder + Ridge (`Swin-Ridge`, α = 1,000), MAE-adapted SeCo ResNet-18 + Ridge (`SeCo-Ridge`, α = 100) |
+| TCI | EUMP with the configured traffic prediction head checkpoint, Swin-UNet reconstruction encoder + Ridge (`Swin-Ridge`, α = 1,000), MAE-adapted SeCo ResNet-18 + Ridge (`SeCo-Ridge`, α = 100) |
 
 ## Rebuild the figure
 

@@ -19,12 +19,12 @@ Supply the shared Swin-L configuration and pretrained weights under
 
 - `model/eump_full_mae_v3/pretrain/eump_reconstruction_best_checkpoint.pt`
 - `model/eump_full_mae_v3/lst/eump_downstream_model.pt`
-- `model/eump_full_mae_v3/traffic_cv/swin_embed_head_128_d05_fold2/swin_embedding_scalar_head.pt`
+- The Traffic prediction head checkpoint configured by `traffic_cv.checkpoint` in `config.yaml`
 
 Both the MAE encoder and the LST downstream file contain validation-best
 weights. The separate `eump_downstream_checkpoint.pt` serves training
-resumption. Planning uses the pooled embedding head from Traffic CV fold 2,
-selected by `traffic_cv.checkpoint` in `config.yaml`. The shared setup loads
+resumption. Planning uses the pooled-embedding Traffic prediction head
+checkpoint configured in `config.yaml`. The shared setup loads
 this head even in `cooling_only` mode. Fig. 2 uses its own fixed-split TCI
 checkpoint. [Fig. 2 fixed-split experiment](../fig2_fixed_split/EXPERIMENT.md)
 

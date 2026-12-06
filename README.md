@@ -89,7 +89,7 @@ GPU=0,1,2,3,4,5,6,7 NPROC=8 LOG_PROGRESS_BAR=0 \
 # Fig. 2 fixed-split TCI example. Use --task pm25 for PM2.5.
 python experiments/fig2_fixed_split/run.py train --model eump --task traffic
 
-# Five-fold city-scalar experiments. Planning uses the Traffic fold-2 head.
+# Five-fold city-scalar experiments.
 bash script/training/run_eump_full_train.sh pm25 \
   launch=eump_full/mae_v3 data=eump_full/server_v2
 bash script/training/run_eump_full_train.sh traffic \
@@ -111,8 +111,9 @@ python experiments/planning_exp/run.py \
 
 Planning loads the base Swin-L model from `model/swin_L/` and three trained
 checkpoints from `model/eump_full_mae_v3/`: the validation-best EUMP encoder,
-the validation-best LST model and the Traffic CV fold-2 head. The pretraining,
-LST and Traffic CV commands above generate those checkpoints. Planning also
+the validation-best LST model, and the configured Traffic prediction head
+checkpoint. The pretraining, LST and Traffic commands above generate those
+checkpoints. Planning also
 requires the processed scenes, preprocessing statistics and split metadata.
 The planning command writes `planning_data.pkl` directly to the
 specified output directory for Fig. 4 and physical-result summaries. These
