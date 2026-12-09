@@ -1,0 +1,19 @@
+data_profile: eump_full/server_v2
+years: [2003, 2020]
+test_cities: 162
+crop_size: 256
+center_ratio: 1.0
+batch_size: 16
+workers: 6
+models:
+  full: eump_full_mae_v3
+  no_bh_bf: eump_no_bh_bf
+tasks:
+  lst:
+    unit: K
+    target: LST
+    mask: valid_and_masked
+  precip:
+    unit: mm
+    target: precip
+    mask: valid

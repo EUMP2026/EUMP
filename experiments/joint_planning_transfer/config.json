@@ -1,0 +1,91 @@
+{
+  "year": 2020,
+  "city_count": 292,
+  "sorted_city_ids_sha256": "882e9550c7bc59fecef33bd09fa27229dcfab0a28254fae629139b2a65b9119b",
+  "data": "data=eump_full/server_v2",
+  "planning_package": "experiments/planning_exp/outputs/joint_gradient_v2_292cities_traffic20pct/planning_data.pkl",
+  "channels": [
+    "BH",
+    "BF",
+    "water",
+    "DEM",
+    "NDVI",
+    "NL",
+    "POP",
+    "Ta",
+    "precip_bg",
+    "wind",
+    "city_mask"
+  ],
+  "lst": {
+    "EUMP": {
+      "pipeline": "eump_full/mae_v3/lst",
+      "checkpoint": "model/eump_full_mae_v3/lst/eump_downstream_model.pt",
+      "overrides": []
+    },
+    "Swin": {
+      "pipeline": "eump_full/mae_v3_one_stage/lst",
+      "checkpoint": "model/eump_ablation_v2_one_stage_swin_l_unfrozen/lst/eump_downstream_model.pt",
+      "overrides": []
+    },
+    "ConvNeXt": {
+      "pipeline": "eump_full/architecture_v1/convnext_unet/lst",
+      "checkpoint": "model/planning_cross_val_exp_convnext_one_stage_scratch/lst/eump_downstream_model.pt",
+      "overrides": [
+        "model.backbone_kind=convnext",
+        "model.depths=[3,3,27,3]",
+        "model.dims=[192,384,768,1536]",
+        "downstream.encoder_source=convnext_scratch",
+        "downstream.encoder_model_name=null",
+        "downstream.encoder_checkpoint_file=null",
+        "+experiment.scratch_backbone=true",
+        "downstream.freeze_encoder=false"
+      ]
+    }
+  },
+  "tci": {
+    "EUMP": {
+      "head": "model/eump_full_mae_v3/traffic_cv/swin_embed_head_128_d05_fold2/swin_embedding_scalar_head.pt",
+      "fold": 2
+    },
+    "SeCo + Ridge": {
+      "encoder": "model/joint_planning_transfer/seco/encoder.pt",
+      "head": "model/joint_planning_transfer/seco/Ridge.joblib",
+      "ridge_alpha": 100,
+      "adapter_width": 24,
+      "source_revision": "https://huggingface.co/torchgeo/resnet18_sentinel2_rgb_seco/resolve/f8dcee692cf7142163b55a5c197d981fe0e717a0/resnet18_sentinel2_rgb_seco-cefca942.pth",
+      "source_sha256": "cefca942e0765c9b6dea779e83bb328c8535dc9a3d49fb90e8b294525e8ef891"
+    },
+    "Swin-UNet + Ridge": {
+      "pipeline": "eump_full/architecture_v1/swin_unet/pretrain",
+      "encoder": "model/eump_full_architecture_v1_swin_unet/pretrain/eump_reconstruction_best_checkpoint.pt",
+      "head": "model/joint_planning_transfer/swin_unet/Ridge.joblib",
+      "ridge_alpha": 1000
+    }
+  },
+  "cities_file": "cities.csv",
+  "training": {
+    "seed": 42,
+    "tci_years": [
+      2017,
+      2020
+    ],
+    "ridge_alphas": [
+      10,
+      100,
+      1000,
+      10000
+    ],
+    "adapter": {
+      "pipeline": "eump_full/mae_v3/pretrain",
+      "crop": 128,
+      "patch": 4,
+      "train_years_per_city": 2,
+      "val_years_per_city": 1,
+      "batch_size": 24,
+      "epochs": 16,
+      "lr": 0.001,
+      "weight_decay": 0.0001
+    }
+  }
+}

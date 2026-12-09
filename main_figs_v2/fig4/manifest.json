@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "cities": [
+    782,
+    339,
+    216,
+    475,
+    261
+  ],
+  "year": 2020,
+  "sources": {
+    "joint": {
+      "path": "experiments/planning_exp/outputs/joint_gradient_v2_5cities_current/planning_data.pkl"
+    },
+    "cooling_only": {
+      "path": "experiments/planning_exp/outputs/cooling_only_5cities_1000steps/planning_data.pkl"
+    }
+  },
+  "shared_baselines_match": true,
+  "metric_rows": 10,
+  "metrics_source": "fig4.prepare_differences raster arrays; equal-city scenario means"
+}

@@ -1,0 +1,14 @@
+data: eump_full/server_v2
+group: eump_no_bh_bf
+reference_group: eump_full_mae_v3
+pipeline: eump_full/mae_v3
+excluded_sources: [BH, BF]
+pretrain:
+  batch_size: 128
+  accumulation_steps: 2
+cv:
+  folds: 5
+  seed: 42
+  head: swin_embed_head_128_d05
+  embedding_batch_size: 32
+  head_batch_size: {traffic: 128, pm25: 64}

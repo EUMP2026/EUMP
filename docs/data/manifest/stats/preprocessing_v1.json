@@ -1,0 +1,892 @@
+{
+  "schema_version": "eump_scene_store_v1",
+  "preprocessing_version": "preprocessing_v1",
+  "eump_root": ".",
+  "stats_scope": {
+    "source": "split_manifest",
+    "split": "train",
+    "year_range": [
+      2003,
+      2020
+    ],
+    "scene_count": 753,
+    "scene_year_count": 13554,
+    "scene_ids_digest": "a834e517afdb7448cd6b57306c1b5262c82c8939fddd61d1e1eb95d3e2d13c1c",
+    "split_manifest_path": "manifest/splits/legacy_compatible_seed42.json",
+    "split_manifest_version": "eump_scene_split_v1",
+    "split_manifest_generator": "legacy_two_stage_train_test_split",
+    "split_manifest_seed": 42,
+    "split_manifest_test_size": 0.3
+  },
+  "sources": {
+    "BF": {
+      "source_name": "BF",
+      "modality": "raster",
+      "storage_level": "static",
+      "mode": "log_zscore",
+      "restore": {
+        "kind": "identity"
+      },
+      "inverse": {
+        "kind": "zscore_then_pow10m1",
+        "returns": "physical"
+      },
+      "divisor": null,
+      "categories": null,
+      "output_channel_names": [
+        "BF"
+      ],
+      "stats": {
+        "count": 242479710,
+        "mean": 0.12716260391636072,
+        "std": 0.3428962921341988,
+        "min": 0.0,
+        "max": 2.0
+      },
+      "zero_excluded_stats": {
+        "count": 36216292,
+        "mean": 0.8513944862296784,
+        "std": 0.41305515738122645,
+        "min": 0.3010299801826477,
+        "max": 2.0
+      },
+      "city_crop_stats": null,
+      "category_counts": null,
+      "valid_count": 242479710
+    },
+    "BH": {
+      "source_name": "BH",
+      "modality": "raster",
+      "storage_level": "static",
+      "mode": "log_zscore",
+      "restore": {
+        "kind": "identity"
+      },
+      "inverse": {
+        "kind": "zscore_then_pow10m1",
+        "returns": "physical"
+      },
+      "divisor": null,
+      "categories": null,
+      "output_channel_names": [
+        "BH"
+      ],
+      "stats": {
+        "count": 242479710,
+        "mean": 0.2597244944164963,
+        "std": 0.5354891485857008,
+        "min": 0.0,
+        "max": 3.2164299488067627
+      },
+      "zero_excluded_stats": {
+        "count": 53805856,
+        "mean": 1.1704659077630628,
+        "std": 0.47566817205883266,
+        "min": 0.3010299801826477,
+        "max": 3.2164299488067627
+      },
+      "city_crop_stats": null,
+      "category_counts": null,
+      "valid_count": 242479710
+    },
+    "DEM": {
+      "source_name": "DEM",
+      "modality": "raster",
+      "storage_level": "static",
+      "mode": "log_zscore",
+      "restore": {
+        "kind": "identity"
+      },
+      "inverse": {
+        "kind": "zscore_then_pow10m1",
+        "returns": "physical"
+      },
+      "divisor": null,
+      "categories": null,
+      "output_channel_names": [
+        "DEM"
+      ],
+      "stats": {
+        "count": 242479710,
+        "mean": 1.870845511198403,
+        "std": 1.0012033359128776,
+        "min": 0.0,
+        "max": 3.8505849838256836
+      },
+      "zero_excluded_stats": {
+        "count": 208214695,
+        "mean": 2.1787226737776146,
+        "std": 0.704692305492129,
+        "min": 0.3010299801826477,
+        "max": 3.8505849838256836
+      },
+      "city_crop_stats": null,
+      "category_counts": null,
+      "valid_count": 242479710
+    },
+    "Electricity": {
+      "source_name": "Electricity",
+      "modality": "raster",
+      "storage_level": "yearly",
+      "mode": "log_zscore",
+      "restore": {
+        "kind": "identity"
+      },
+      "inverse": {
+        "kind": "zscore_then_pow10m1",
+        "returns": "physical"
+      },
+      "divisor": null,
+      "categories": null,
+      "output_channel_names": [
+        "Electricity"
+      ],
+      "stats": {
+        "count": 3542699697,
+        "mean": 5.113851980745287,
+        "std": 1.2217905924665866,
+        "min": 0.0,
+        "max": 7.963205337524414
+      },
+      "zero_excluded_stats": {
+        "count": 3450569248,
+        "mean": 5.250392199255228,
+        "std": 0.9031830827704611,
+        "min": 0.004429325927048922,
+        "max": 7.963205337524414
+      },
+      "city_crop_stats": null,
+      "category_counts": null,
+      "valid_count": 3542699697
+    },
+    "GAIA": {
+      "source_name": "GAIA",
+      "modality": "raster",
+      "storage_level": "yearly",
+      "mode": "log_zscore",
+      "restore": {
+        "kind": "identity"
+      },
+      "inverse": {
+        "kind": "zscore_then_pow10m1",
+        "returns": "physical"
+      },
+      "divisor": null,
+      "categories": null,
+      "output_channel_names": [
+        "GAIA"
+      ],
+      "stats": {
+        "count": 3879675360,
+        "mean": 0.16361984358696754,
+        "std": 0.47413698262921405,
+        "min": 0.0,
+        "max": 2.004321336746216
+      },
+      "zero_excluded_stats": {
+        "count": 480533146,
+        "mean": 1.3210157943431688,
+        "std": 0.5348593291995442,
+        "min": 0.3010299801826477,
+        "max": 2.004321336746216
+      },
+      "city_crop_stats": null,
+      "category_counts": null,
+      "valid_count": 3879675360
+    },
+    "GDP": {
+      "source_name": "GDP",
+      "modality": "raster",
+      "storage_level": "yearly",
+      "mode": "log_zscore",
+      "restore": {
+        "kind": "identity"
+      },
+      "inverse": {
+        "kind": "zscore_then_pow10m1",
+        "returns": "physical"
+      },
+      "divisor": null,
+      "categories": null,
+      "output_channel_names": [
+        "GDP"
+      ],
+      "stats": {
+        "count": 865897576,
+        "mean": 4.401972139137709,
+        "std": 2.547416932804244,
+        "min": 0.0,
+        "max": 9.994731903076172
+      },
+      "zero_excluded_stats": {
+        "count": 685602808,
+        "mean": 5.559570294086189,
+        "std": 1.3266882210754616,
+        "min": 2.268267417093739e-05,
+        "max": 9.994731903076172
+      },
+      "city_crop_stats": null,
+      "category_counts": null,
+      "valid_count": 865897576
+    },
+    "LC": {
+      "source_name": "LC",
+      "modality": "raster",
+      "storage_level": "yearly",
+      "mode": "one_hot",
+      "restore": {
+        "kind": "identity"
+      },
+      "inverse": {
+        "kind": "one_hot_argmax",
+        "categories": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "returns": "physical_category_id"
+      },
+      "divisor": null,
+      "categories": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "output_channel_names": [
+        "LC_1",
+        "LC_2",
+        "LC_3",
+        "LC_4",
+        "LC_5",
+        "LC_6",
+        "LC_7",
+        "LC_8",
+        "LC_9",
+        "LC_10",
+        "LC_11",
+        "LC_12",
+        "LC_13",
+        "LC_14",
+        "LC_15",
+        "LC_16",
+        "LC_17"
+      ],
+      "stats": null,
+      "zero_excluded_stats": null,
+      "city_crop_stats": null,
+      "category_counts": {
+        "1": 62791030,
+        "2": 136805856,
+        "3": 1113872,
+        "4": 133854642,
+        "5": 180156154,
+        "6": 5410236,
+        "7": 67862644,
+        "8": 312763209,
+        "9": 447355769,
+        "10": 490760973,
+        "11": 40198331,
+        "12": 1246411087,
+        "13": 260266754,
+        "14": 196312833,
+        "15": 603408,
+        "16": 110489216,
+        "17": 671478766
+      },
+      "valid_count": 4364634780
+    },
+    "LCZ": {
+      "source_name": "LCZ",
+      "modality": "raster",
+      "storage_level": "static",
+      "mode": "one_hot",
+      "restore": {
+        "kind": "identity"
+      },
+      "inverse": {
+        "kind": "one_hot_argmax",
+        "categories": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "returns": "physical_category_id"
+      },
+      "divisor": null,
+      "categories": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "output_channel_names": [
+        "LCZ_1",
+        "LCZ_2",
+        "LCZ_3",
+        "LCZ_4",
+        "LCZ_5",
+        "LCZ_6",
+        "LCZ_7",
+        "LCZ_8",
+        "LCZ_9",
+        "LCZ_10",
+        "LCZ_11",
+        "LCZ_12",
+        "LCZ_13",
+        "LCZ_14",
+        "LCZ_15",
+        "LCZ_16",
+        "LCZ_17"
+      ],
+      "stats": null,
+      "zero_excluded_stats": null,
+      "city_crop_stats": null,
+      "category_counts": {
+        "1": 31250,
+        "2": 293376,
+        "3": 1085679,
+        "4": 302571,
+        "5": 682804,
+        "6": 10674771,
+        "7": 28545,
+        "8": 3948602,
+        "9": 21158388,
+        "10": 71520,
+        "11": 50292558,
+        "12": 20907885,
+        "13": 5744795,
+        "14": 75528070,
+        "15": 4506674,
+        "16": 8752869,
+        "17": 6572438
+      },
+      "valid_count": 210582795
+    },
+    "LST": {
+      "source_name": "LST",
+      "modality": "raster",
+      "storage_level": "yearly",
+      "mode": "zscore",
+      "restore": {
+        "kind": "affine",
+        "scale": 0.02,
+        "offset": 0.0
+      },
+      "inverse": {
+        "kind": "zscore_inverse",
+        "returns": "physical"
+      },
+      "divisor": null,
+      "categories": null,
+      "output_channel_names": [
+        "LST"
+      ],
+      "stats": {
+        "count": 3754757172,
+        "mean": 305.32145161793125,
+        "std": 7.508404371966054,
+        "min": 214.67999267578125,
+        "max": 347.5199890136719
+      },
+      "zero_excluded_stats": {
+        "count": 3754757172,
+        "mean": 305.32145161793125,
+        "std": 7.508404371966054,
+        "min": 214.67999267578125,
+        "max": 347.5199890136719
+      },
+      "city_crop_stats": null,
+      "category_counts": null,
+      "valid_count": 3754757172
+    },
+    "NDVI": {
+      "source_name": "NDVI",
+      "modality": "raster",
+      "storage_level": "yearly",
+      "mode": "zscore",
+      "restore": {
+        "kind": "affine",
+        "scale": 0.0001,
+        "offset": -1.0
+      },
+      "inverse": {
+        "kind": "zscore_inverse",
+        "returns": "physical"
+      },
+      "divisor": null,
+      "categories": null,
+      "output_channel_names": [
+        "NDVI"
+      ],
+      "stats": {
+        "count": 4363901488,
+        "mean": 0.5645092747601606,
+        "std": 0.317689319926773,
+        "min": -0.9950000047683716,
+        "max": 1.0
+      },
+      "zero_excluded_stats": {
+        "count": 4351630348,
+        "mean": 0.5661011315558703,
+        "std": 0.3167174674546426,
+        "min": -0.9950000047683716,
+        "max": 1.0
+      },
+      "city_crop_stats": null,
+      "category_counts": null,
+      "valid_count": 4363901488
+    },
+    "NL": {
+      "source_name": "NL",
+      "modality": "raster",
+      "storage_level": "yearly",
+      "mode": "log_zscore",
+      "restore": {
+        "kind": "identity"
+      },
+      "inverse": {
+        "kind": "zscore_then_pow10m1",
+        "returns": "physical"
+      },
+      "divisor": null,
+      "categories": null,
+      "output_channel_names": [
+        "NL"
+      ],
+      "stats": {
+        "count": 4364634780,
+        "mean": 0.7587610019416888,
+        "std": 0.6014555640224887,
+        "min": 0.0,
+        "max": 1.8061800003051758
+      },
+      "zero_excluded_stats": {
+        "count": 2909976933,
+        "mean": 1.1380552956370609,
+        "std": 0.3330528686243834,
+        "min": 0.3010299801826477,
+        "max": 1.8061800003051758
+      },
+      "city_crop_stats": null,
+      "category_counts": null,
+      "valid_count": 4364634780
+    },
+    "PM25": {
+      "source_name": "PM25",
+      "modality": "raster",
+      "storage_level": "yearly",
+      "mode": "log_zscore",
+      "restore": {
+        "kind": "identity"
+      },
+      "inverse": {
+        "kind": "zscore_then_pow10m1",
+        "returns": "physical"
+      },
+      "divisor": null,
+      "categories": null,
+      "output_channel_names": [
+        "PM25"
+      ],
+      "stats": {
+        "count": 826943352,
+        "mean": 0.45753377373800225,
+        "std": 0.20329897843225594,
+        "min": 0.11270980536937714,
+        "max": 1.2127453088760376
+      },
+      "zero_excluded_stats": {
+        "count": 826943352,
+        "mean": 0.45753377373800225,
+        "std": 0.20329897843225594,
+        "min": 0.11270980536937714,
+        "max": 1.2127453088760376
+      },
+      "city_crop_stats": null,
+      "category_counts": null,
+      "valid_count": 826943352
+    },
+    "PM25_mean": {
+      "source_name": "PM25_mean",
+      "modality": "scalar",
+      "storage_level": "yearly",
+      "mode": "log_zscore",
+      "restore": {
+        "kind": "identity"
+      },
+      "inverse": {
+        "kind": "zscore_then_pow10m1",
+        "returns": "physical"
+      },
+      "divisor": null,
+      "categories": null,
+      "output_channel_names": [
+        "PM25_mean"
+      ],
+      "stats": {
+        "count": 1253,
+        "mean": 1.354251367372222,
+        "std": 0.35449701686129914,
+        "min": 0.652123212814331,
+        "max": 2.017183780670166
+      },
+      "zero_excluded_stats": {
+        "count": 1253,
+        "mean": 1.354251367372222,
+        "std": 0.35449701686129914,
+        "min": 0.652123212814331,
+        "max": 2.017183780670166
+      },
+      "city_crop_stats": null,
+      "category_counts": null,
+      "valid_count": 1253
+    },
+    "POP": {
+      "source_name": "POP",
+      "modality": "raster",
+      "storage_level": "yearly",
+      "mode": "log_zscore",
+      "restore": {
+        "kind": "identity"
+      },
+      "inverse": {
+        "kind": "zscore_then_pow10m1",
+        "returns": "physical"
+      },
+      "divisor": null,
+      "categories": null,
+      "output_channel_names": [
+        "POP"
+      ],
+      "stats": {
+        "count": 4364634780,
+        "mean": 0.2310697831396767,
+        "std": 0.3983780355399485,
+        "min": 0.0,
+        "max": 4.0435590744018555
+      },
+      "zero_excluded_stats": {
+        "count": 1432206853,
+        "mean": 0.7041826465122287,
+        "std": 0.3879356525567439,
+        "min": 0.3010299801826477,
+        "max": 4.0435590744018555
+      },
+      "city_crop_stats": null,
+      "category_counts": null,
+      "valid_count": 4364634780
+    },
+    "Ta": {
+      "source_name": "Ta",
+      "modality": "scalar",
+      "storage_level": "yearly",
+      "mode": "zscore",
+      "restore": {
+        "kind": "identity"
+      },
+      "inverse": {
+        "kind": "zscore_inverse",
+        "returns": "physical"
+      },
+      "divisor": null,
+      "categories": null,
+      "output_channel_names": [
+        "Ta"
+      ],
+      "stats": {
+        "count": 13554,
+        "mean": 290.14016262514326,
+        "std": 7.2094302026854775,
+        "min": 270.2021484375,
+        "max": 302.7732238769531
+      },
+      "zero_excluded_stats": {
+        "count": 13554,
+        "mean": 290.14016262514326,
+        "std": 7.2094302026854775,
+        "min": 270.2021484375,
+        "max": 302.7732238769531
+      },
+      "city_crop_stats": null,
+      "category_counts": null,
+      "valid_count": 13554
+    },
+    "Traffic": {
+      "source_name": "Traffic",
+      "modality": "scalar",
+      "storage_level": "yearly",
+      "mode": "pass_through",
+      "restore": {
+        "kind": "identity"
+      },
+      "inverse": {
+        "kind": "identity",
+        "returns": "physical"
+      },
+      "divisor": null,
+      "categories": null,
+      "output_channel_names": [
+        "Traffic"
+      ],
+      "stats": {
+        "count": 774,
+        "mean": 0.2602583977853451,
+        "std": 0.10424298371838805,
+        "min": 0.07000000029802322,
+        "max": 0.7099999785423279
+      },
+      "zero_excluded_stats": null,
+      "city_crop_stats": null,
+      "category_counts": null,
+      "valid_count": 774
+    },
+    "city_mask": {
+      "source_name": "city_mask",
+      "modality": "raster",
+      "storage_level": "static",
+      "mode": "pass_through",
+      "restore": {
+        "kind": "identity"
+      },
+      "inverse": {
+        "kind": "identity",
+        "returns": "physical"
+      },
+      "divisor": null,
+      "categories": null,
+      "output_channel_names": [
+        "city_mask"
+      ],
+      "stats": {
+        "count": 242479710,
+        "mean": 0.022087860464696202,
+        "std": 0.14696933994812766,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "zero_excluded_stats": null,
+      "city_crop_stats": null,
+      "category_counts": null,
+      "valid_count": 242479710
+    },
+    "precip": {
+      "source_name": "precip",
+      "modality": "scalar",
+      "storage_level": "yearly",
+      "mode": "log_zscore",
+      "restore": {
+        "kind": "identity"
+      },
+      "inverse": {
+        "kind": "zscore_then_pow10m1",
+        "returns": "physical"
+      },
+      "divisor": null,
+      "categories": null,
+      "output_channel_names": [
+        "precip"
+      ],
+      "stats": {
+        "count": 4364634780,
+        "mean": 2.91802390193002,
+        "std": 0.3965938123259291,
+        "min": 0.0,
+        "max": 3.8955883979797363
+      },
+      "zero_excluded_stats": {
+        "count": 4328931771,
+        "mean": 2.9420904012753666,
+        "std": 0.29627362717790595,
+        "min": 0.3010299801826477,
+        "max": 3.8955883979797363
+      },
+      "city_crop_stats": null,
+      "category_counts": null,
+      "valid_count": 4364634780
+    },
+    "precip_bg": {
+      "source_name": "precip_bg",
+      "modality": "scalar",
+      "storage_level": "yearly",
+      "mode": "zscore",
+      "restore": {
+        "kind": "identity"
+      },
+      "inverse": {
+        "kind": "zscore_inverse",
+        "returns": "physical"
+      },
+      "divisor": null,
+      "categories": null,
+      "output_channel_names": [
+        "precip_bg"
+      ],
+      "stats": {
+        "count": 13554,
+        "mean": 3.385355096230134e-05,
+        "std": 2.1422478663388147e-05,
+        "min": 3.212688795550811e-11,
+        "max": 0.00018779128731694072
+      },
+      "zero_excluded_stats": {
+        "count": 13554,
+        "mean": 3.385355096230134e-05,
+        "std": 2.1422478663388147e-05,
+        "min": 3.212688795550811e-11,
+        "max": 0.00018779128731694072
+      },
+      "city_crop_stats": null,
+      "category_counts": null,
+      "valid_count": 13554
+    },
+    "road_density": {
+      "source_name": "road_density",
+      "modality": "raster",
+      "storage_level": "yearly",
+      "mode": "pass_through",
+      "restore": {
+        "kind": "identity"
+      },
+      "inverse": {
+        "kind": "identity",
+        "returns": "physical"
+      },
+      "divisor": null,
+      "categories": null,
+      "output_channel_names": [
+        "road_density"
+      ],
+      "stats": {
+        "count": 3011832747,
+        "mean": 0.17626092635083498,
+        "std": 0.38104200843578984,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "zero_excluded_stats": null,
+      "city_crop_stats": null,
+      "category_counts": null,
+      "valid_count": 3011832747
+    },
+    "water": {
+      "source_name": "water",
+      "modality": "raster",
+      "storage_level": "static",
+      "mode": "divide",
+      "restore": {
+        "kind": "identity"
+      },
+      "inverse": {
+        "kind": "multiply",
+        "factor": 100.0,
+        "returns": "physical"
+      },
+      "divisor": 100.0,
+      "categories": null,
+      "output_channel_names": [
+        "water"
+      ],
+      "stats": {
+        "count": 242479710,
+        "mean": 0.11518101065668064,
+        "std": 0.3137530347504647,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "zero_excluded_stats": null,
+      "city_crop_stats": null,
+      "category_counts": null,
+      "valid_count": 242479710
+    },
+    "wind": {
+      "source_name": "wind",
+      "modality": "scalar",
+      "storage_level": "yearly",
+      "mode": "zscore",
+      "restore": {
+        "kind": "identity"
+      },
+      "inverse": {
+        "kind": "zscore_inverse",
+        "returns": "physical"
+      },
+      "divisor": null,
+      "categories": null,
+      "output_channel_names": [
+        "wind"
+      ],
+      "stats": {
+        "count": 13554,
+        "mean": 5.340873298997528,
+        "std": 1.1328295046902344,
+        "min": 1.9772822856903076,
+        "max": 10.149856567382812
+      },
+      "zero_excluded_stats": {
+        "count": 13554,
+        "mean": 5.340873298997528,
+        "std": 1.1328295046902344,
+        "min": 1.9772822856903076,
+        "max": 10.149856567382812
+      },
+      "city_crop_stats": null,
+      "category_counts": null,
+      "valid_count": 13554
+    }
+  }
+}
